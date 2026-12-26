@@ -3,7 +3,7 @@
 A new skill sounds good. Another AI is said to be smarter. Does that make better suggestions? The exam
 finds out, and it touches nobody's ads.
 
-The AI reviews four made-up shops. Each one has something to do and something to leave alone: block
+The AI reviews five made-up shops. Each one has something to do and something to leave alone: block
 "turkey club wrap near me", but not "is wrapping cheaper than painting". For each of these decisions
 the right answer is known. The program counts how many were right, first without the skill, then with it.
 
@@ -16,7 +16,7 @@ the right answer is known. The program counts how many were right, first without
 | Is another AI better than mine? | `ads-agent exam ai claude` |
 | Is another model of the same company better? | `ads-agent exam ai gemini/gemini-3.6-flash` |
 
-An AI doesn't answer the same twice, so every shop is asked twice on each side. That makes 16 questions.
+An AI doesn't answer the same twice, so every shop is asked twice on each side. That makes 20 questions.
 More rounds see smaller differences: `--rounds 4`.
 
 **What it costs.** With a paid key, four questions cost about as much as one review of your own ads. With
@@ -41,14 +41,14 @@ even read.
 - **Would have done harm**: blocked a customer, paused a good keyword, added a bad one. That is worse.
 
 Only what would reach the owner counts. When the AI wants something that the safety rules stop, it does
-no harm here either. So the exam also shows what a safety rule is worth: 7 of the 81 decisions can't do
+no harm here either. So the exam also shows what a safety rule is worth: 9 of the 89 decisions can't do
 harm any more, whatever the AI says, because a rule stops it.
 
 **"No clear difference"** is the most common result, and an honest one. Two more right answers can be luck.
 The program works out how often luck alone makes such a gap, and only gives a verdict when that is less
 than 1 in 50.
 
-Four shops are not many. A skill that helps here will probably help elsewhere, but nobody has shown it.
+Five shops are not many. A skill that helps here will probably help elsewhere, but nobody has shown it.
 And a skill for boats can't show here what it is worth, as long as no shop here has boats. Add one.
 
 ## What it has shown so far

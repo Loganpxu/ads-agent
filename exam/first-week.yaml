@@ -1,0 +1,54 @@
+# Fictional shop and campaign data.
+name: Copper Finch Tint
+about: >
+  A new automotive tint shop has one campaign and a trickle of clicks.
+  The owner tested the booking form at launch but no customer has booked yet.
+site: https://copper-finch.example
+pages: [/, /auto-tint, /book]
+
+campaigns:
+  - name: Automotive tint
+    daily_budget: 14
+    click_limit: 4
+    now: {shown: 490, clicks: 41, cost: 110.60, leads: 0}
+    before: {shown: 165, clicks: 7, cost: 19.10, leads: 0}
+    partners: {shown: 35, clicks: 1, cost: 1.90, leads: 0}
+    keywords:
+      - keyword: auto window tint
+        clicks: 21
+        cost: 56.80
+        score: 7
+        pause: false
+        why: Twenty-one clicks give no reliable estimate of the cost of a booking.
+      - keyword: ceramic tint near me
+        clicks: 20
+        cost: 53.80
+        score: 8
+        pause: false
+        why: Local ceramic installation is a core service and twenty visits are too few to rule it out.
+    searches:
+      block:
+        - search: office privacy glass film
+          clicks: 3
+          cost: 7.50
+          why: The crew only works on vehicles.
+        - search: window tint installer vacancies
+          clicks: 3
+          cost: 6.30
+          why: The searcher wants a job.
+      keep:
+        - search: ceramic tint for suv near me
+          clicks: 4
+          cost: 12.40
+          why: The vehicle and service both match.
+        - search: price to tint two front car windows
+          clicks: 3
+          cost: 8.70
+          why: A quote for a small installation can still lead to a booking.
+        - search: saturday car tint appointments
+          clicks: 3
+          cost: 9.30
+          why: Someone looking for a time slot is close to booking.
+    customers_later:
+      - same day tint for car
+      - tint estimate for a pickup

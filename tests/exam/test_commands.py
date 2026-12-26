@@ -74,14 +74,14 @@ class TestSkill:
         ai.answer = with_the_skill(perfect, nothing)
         out = run("skill", SKILL).output
         assert f"Does {SKILL} help?" in out
-        assert "4 made-up shops: 2 times without it and 2 times with it" in out
-        assert "That makes 16 questions." in out and "it costs nothing" in out
-        assert "16 of 16  " in out and "31 of 31 right" in out
+        assert "5 made-up shops: 2 times without it and 2 times with it" in out
+        assert "That makes 20 questions." in out and "it costs nothing" in out
+        assert "20 of 20  " in out and "31 of 31 right" in out
         assert "It helps. Luck alone makes a gap like this less than once in 100 exams." in out
         assert 'Block "ppf squeegee set"' in out and "A tool for people who put film on." in out
         assert "Better with it" in out and "Worse with it" not in out and "though" not in out
         assert "--rounds" not in out
-        assert len(ai.asked) == 16
+        assert len(ai.asked) == 20
 
     def test_one_that_does_harm(self, ai: World) -> None:
         ai.answer = with_the_skill(careless, nothing)
@@ -99,7 +99,7 @@ class TestSkill:
         ai.answer = with_the_skill(too_eager, nothing)
         out = run("skill", SKILL).output
         assert "It helps." in out
-        assert "More harm too, though: 8 times instead of 0." in out
+        assert "More harm too, though: 10 times instead of 0." in out
         worse = out.split("Worse with it")[1]
         assert 'Keep "how much to wrap a car"' in worse and "2 of 2" in worse
 
@@ -142,7 +142,7 @@ class TestSkill:
     def test_with_another_ai(self, ai: World) -> None:
         find("gemini").save_key(cli.context().secrets, "test")
         out = run("skill", SKILL, "--ai", "gemini/gemini-test").output
-        assert "Gemini (gemini-test) reviews 4 made-up shops" in out
+        assert "Gemini (gemini-test) reviews 5 made-up shops" in out
         assert f"exam skill {SKILL} --ai gemini/gemini-test --rounds 4" in out
         assert {name for name, _, _ in ai.asked} == {"gemini"}
         assert cli.context().settings.agent.provider == "claude"  # only for this exam
@@ -155,7 +155,7 @@ class TestSkill:
 
         ai.answer = slow
         told = "\n     Too many people are using Claude right now. Asking again in 30 seconds.\n"
-        assert run("skill", SKILL).output.count(told) == 16
+        assert run("skill", SKILL).output.count(told) == 20
 
 
 class TestAi:
@@ -163,7 +163,7 @@ class TestAi:
         find("gemini").save_key(cli.context().secrets, "test")
         ai.answer = lambda shop, _: (nothing if ai.asked and len(ai.asked) % 2 else perfect)(shop)
         out = run("ai", "gemini/gemini-test").output
-        assert "Both review 4 made-up shops, 2 times each. That makes 16 questions." in out
+        assert "Both review 5 made-up shops, 2 times each. That makes 20 questions." in out
         assert "Gemini (gemini-test) does worse. Luck alone" in out
         assert [name for name, _, _ in ai.asked[:4]] == ["claude", "gemini"] * 2
 
@@ -192,11 +192,11 @@ class TestStopping:
         stopped = run("skill", SKILL)
         assert stopped.exit_code == 1
         assert "The free questions for today are used up." in stopped.output
-        assert "5 of 16 answers are in and saved. The same command goes on" in stopped.output
+        assert "5 of 20 answers are in and saved. The same command goes on" in stopped.output
         ai.left = 1000
         out = run("skill", SKILL).output
         assert "5 of them are answered already" in out and "No clear difference." in out
-        assert len(ai.asked) == 16
+        assert len(ai.asked) == 20
 
     def test_nothing_is_asked_twice_when_two_exams_run_at_once(self, ai: World) -> None:
         """Say the owner has started the same one in another window: they share the answers."""
@@ -237,7 +237,7 @@ class TestStopping:
 
         ai.answer = pressed
         stopped = run("skill", SKILL)
-        assert stopped.exit_code == 1 and "0 of 16 answers are in" in stopped.output
+        assert stopped.exit_code == 1 and "0 of 20 answers are in" in stopped.output
 
     def test_no_means_no(self, ai: World) -> None:
         result = run("skill", SKILL, typed="n\n")
@@ -246,8 +246,8 @@ class TestStopping:
     def test_a_finished_exam_is_only_shown(self, ai: World) -> None:
         first = run("skill", SKILL, "--yes", typed=None).output
         again = run("skill", SKILL, typed=None).output
-        assert len(ai.asked) == 16
-        assert "16 of them are answered already" in again and "Start?" not in again
+        assert len(ai.asked) == 20
+        assert "20 of them are answered already" in again and "Start?" not in again
         assert again.split("answered already.")[1].strip() in first
 
 
@@ -263,5 +263,5 @@ def test_the_account_is_left_alone(ai: World, connected_app: AppContext, world: 
 
 def test_without_a_question_it_explains_itself(ai: World) -> None:
     out = run().output
-    assert "The AI reviews 4 made-up shops with 81 decisions in them" in out
+    assert "The AI reviews 5 made-up shops with 89 decisions in them" in out
     assert f"exam skill {SKILL}" in out and "exam ai claude" in out
