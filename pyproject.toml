@@ -25,7 +25,7 @@ dependencies = [
   "httpx>=0.29.0",
   "pydantic>=2.14.4,<3",
   "pyyaml>=6.0.2",
-  "typer>=0.29.3",
+  "typer>=0.30.3",
   "rich>=15.0.0",
 ]
 
@@ -46,7 +46,7 @@ dev = [
   "pytest-cov>=7.1.0",
   "ruff>=0.17.6",
   "mypy>=2.4.1",
-  "types-pyyaml>=6.0.12",
+  "types-pyyaml>=6.0.12.20261226",
 ]
 
 [project.scripts]
